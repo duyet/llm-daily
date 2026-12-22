@@ -95,10 +95,7 @@ You can use multiple tools by including multiple tool_use blocks.`;
         }
 
         // Check for single tool_use block
-        if (
-          parsed.type === 'tool_use' &&
-          typeof parsed.name === 'string'
-        ) {
+        if (parsed.type === 'tool_use' && typeof parsed.name === 'string') {
           toolCalls.push({
             id: typeof parsed.id === 'string' ? parsed.id : this.generateToolCallId(),
             name: parsed.name,
@@ -115,12 +112,12 @@ You can use multiple tools by including multiple tool_use blocks.`;
         const jsonMatch = content.match(/```json\s*([\s\S]*?)\s*```/);
         if (jsonMatch) {
           const embeddedParsed = this.safeParseJSON(jsonMatch[1]);
-          if (
-            embeddedParsed?.type === 'tool_use' &&
-            typeof embeddedParsed.name === 'string'
-          ) {
+          if (embeddedParsed?.type === 'tool_use' && typeof embeddedParsed.name === 'string') {
             toolCalls.push({
-              id: typeof embeddedParsed.id === 'string' ? embeddedParsed.id : this.generateToolCallId(),
+              id:
+                typeof embeddedParsed.id === 'string'
+                  ? embeddedParsed.id
+                  : this.generateToolCallId(),
               name: embeddedParsed.name,
               arguments:
                 typeof embeddedParsed.input === 'object' && embeddedParsed.input !== null

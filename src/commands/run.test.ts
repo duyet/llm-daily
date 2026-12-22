@@ -61,6 +61,8 @@ describe('runCommand', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.spyOn(process, 'exit').mockImplementation(() => undefined as never);
+    // Results go to console.log, not the logger, so quiet mode still shows them.
+    vi.spyOn(console, 'log').mockImplementation(() => undefined);
   });
 
   afterEach(() => {
@@ -88,10 +90,12 @@ describe('runCommand', () => {
     await runCommand('test-task');
 
     expect(mockLogger.info).toHaveBeenCalledWith('Running task: test-task');
-    expect(mockLogger.success).toHaveBeenCalledWith('Task "test-task" completed successfully');
-    expect(mockLogger.info).toHaveBeenCalledWith(expect.stringContaining('Model: gpt-4o-mini'));
-    expect(mockLogger.info).toHaveBeenCalledWith(expect.stringContaining('Tokens: 150'));
-    expect(mockLogger.info).toHaveBeenCalledWith(expect.stringContaining('Cost: $0.0042'));
+    expect(console.log).toHaveBeenCalledWith(
+      expect.stringContaining('Task "test-task" completed successfully')
+    );
+    expect(console.log).toHaveBeenCalledWith(expect.stringContaining('Model: gpt-4o-mini'));
+    expect(console.log).toHaveBeenCalledWith(expect.stringContaining('Tokens: 150'));
+    expect(console.log).toHaveBeenCalledWith(expect.stringContaining('Cost: $0.0042'));
     expect(process.exit).toHaveBeenCalledWith(0);
   });
 
@@ -161,8 +165,8 @@ describe('runCommand', () => {
 
     await runCommand('test-task', { dryRun: true });
 
-    expect(mockLogger.info).toHaveBeenCalledWith('Task "test-task" was skipped');
-    expect(mockLogger.info).toHaveBeenCalledWith('Reason: Dry run mode');
+    expect(console.log).toHaveBeenCalledWith('Task "test-task" was skipped');
+    expect(console.log).toHaveBeenCalledWith('Reason: Dry run mode');
     expect(process.exit).toHaveBeenCalledWith(0);
   });
 
@@ -184,8 +188,8 @@ describe('runCommand', () => {
 
     await runCommand('test-task', { verbose: true });
 
-    expect(mockLogger.info).toHaveBeenCalledWith('Response:');
-    expect(mockLogger.info).toHaveBeenCalledWith('Detailed response content');
+    expect(console.log).toHaveBeenCalledWith('Response:');
+    expect(console.log).toHaveBeenCalledWith('Detailed response content');
   });
 
   it('should display execution time', async () => {
@@ -206,7 +210,7 @@ describe('runCommand', () => {
 
     await runCommand('test-task');
 
-    expect(mockLogger.info).toHaveBeenCalledWith('Execution Time: 3.46s');
+    expect(console.log).toHaveBeenCalledWith('Execution Time: 3.46s');
   });
 
   it('should handle task execution errors', async () => {
@@ -239,9 +243,9 @@ describe('runCommand', () => {
 
     await runCommand('test-task');
 
-    expect(mockLogger.info).toHaveBeenCalledWith('Outputs created:');
-    expect(mockLogger.info).toHaveBeenCalledWith('  - tasks/test-task/outputs/result.txt');
-    expect(mockLogger.info).toHaveBeenCalledWith('  - tasks/test-task/outputs/result.json');
+    expect(console.log).toHaveBeenCalledWith('Outputs created:');
+    expect(console.log).toHaveBeenCalledWith('  - tasks/test-task/outputs/result.txt');
+    expect(console.log).toHaveBeenCalledWith('  - tasks/test-task/outputs/result.json');
   });
 
   it('should display memory update status', async () => {
@@ -263,7 +267,7 @@ describe('runCommand', () => {
 
     await runCommand('test-task');
 
-    expect(mockLogger.info).toHaveBeenCalledWith('Memory updated');
+    expect(console.log).toHaveBeenCalledWith('Memory updated');
   });
 
   it('should handle custom env file', async () => {

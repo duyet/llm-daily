@@ -219,7 +219,10 @@ export class MCPClient {
    */
   private async executeWithTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {
     const timeoutPromise = new Promise<never>((_, reject) => {
-      setTimeout(() => reject(new Error(`Tool execution timed out after ${timeoutMs}ms`)), timeoutMs);
+      setTimeout(
+        () => reject(new Error(`Tool execution timed out after ${timeoutMs}ms`)),
+        timeoutMs
+      );
     });
 
     return Promise.race([promise, timeoutPromise]);

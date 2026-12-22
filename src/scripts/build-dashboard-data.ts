@@ -10,7 +10,7 @@ import fs from 'fs/promises';
 import path from 'path';
 import { glob } from 'glob';
 import * as yaml from 'js-yaml';
-import cronParser from 'cron-parser';
+import { CronExpressionParser } from 'cron-parser';
 import { logger } from '../utils/logger.js';
 import type { Analytics, TaskRunSummary, HistoricalData } from '../types/analytics.types.js';
 import type { TaskConfig } from '../types/config.types.js';
@@ -65,7 +65,7 @@ async function scanTasks(): Promise<TaskInfo[]> {
  */
 function calculateNextRun(cronExpression: string): string | null {
   try {
-    const interval = cronParser.parseExpression(cronExpression, {
+    const interval = CronExpressionParser.parse(cronExpression, {
       tz: 'UTC',
       currentDate: new Date(),
     });
