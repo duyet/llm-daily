@@ -125,10 +125,7 @@ To call a function, respond with a JSON object in this format:
         const jsonMatch = content.match(/```json\s*([\s\S]*?)\s*```/);
         if (jsonMatch) {
           const embeddedParsed = this.safeParseJSON(jsonMatch[1]);
-          if (
-            embeddedParsed?.function_call &&
-            typeof embeddedParsed.function_call === 'object'
-          ) {
+          if (embeddedParsed?.function_call && typeof embeddedParsed.function_call === 'object') {
             const fc = embeddedParsed.function_call as Record<string, unknown>;
             if (typeof fc.name === 'string') {
               const args =

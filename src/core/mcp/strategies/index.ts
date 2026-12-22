@@ -52,9 +52,5 @@ export function getStrategyForProvider(
  * Get all available strategies
  */
 export function getAllStrategies(): ToolCallStrategy[] {
-  return [
-    new OpenAIToolCallStrategy(),
-    new AnthropicToolCallStrategy(),
-    new XMLToolCallStrategy(),
-  ];
+  return [new OpenAIToolCallStrategy(), new AnthropicToolCallStrategy(), new XMLToolCallStrategy()];
 }
